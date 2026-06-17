@@ -2,10 +2,10 @@
 This is a frontend web development project built using 
 -HTML
 -CSS
-##live demo 
+## live demo 
 https://git-krish73.github.io/task-01-krish-yadav/
 
-##Features
+## Features
 -Responsive design
 -Navigation menu
 -Contact section 
