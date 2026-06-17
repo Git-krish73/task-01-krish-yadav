@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!-- 
+  DOCTYPE tells the browser this is a modern HTML5 document.
+  Always put this on the very first line — no exceptions.
+-->
+
+<html lang="en">
+<!--
+  <html> is the root element that wraps everything.
+  lang="en" is important for accessibility — screen readers
+  use it to know which language to speak in.
+-->
+
+<head>
+  <!--
+    <head> contains metadata — information ABOUT the page,
+    not content that's visible on screen.
+  -->
+
+  <meta charset="UTF-8">
+  <!-- Tells the browser to use UTF-8 encoding (supports all characters/emojis) -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 
+    This makes your page look good on mobile phones.
+    Without this, mobile browsers zoom out and show a tiny desktop version.
+  -->
+
+  <title>KRISH YADAV | Frontend Developer</title>
+  <!-- The text that appears on the browser tab -->
+
+  <!-- 
+    SEPARATION OF CONCERNS (from the training kit):
+    We link an external CSS file instead of writing styles here.
+    This keeps structure (HTML) separate from appearance (CSS).
+    One CSS file can style many HTML pages — that's the DRY principle!
+  -->
+  <link rel="stylesheet" href="pp.css">
+
+  <!-- Google Font — a nicer font than the browser default -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+  <!--
+    <body> contains everything the user actually SEES on the page.
+    From here on, we use SEMANTIC HTML — tags that describe
+    the MEANING of the content, not just how it looks.
+    
+    Our page structure (from the training kit blueprint):
+    <header>  → top navigation bar
+    <main>    → the core content of the page
+      <section> hero     → big intro area
+      <section> about    → about me
+      <section> skills   → my skills
+      <section> projects → my projects
+    <footer>  → bottom contact info
+  -->
+
+  <!-- =============================================
+       HEADER & NAVIGATION
+       The <header> tag marks the top of the page.
+       The <nav> tag inside it marks the navigation links.
+       Screen readers look for <nav> to help users jump around.
+  ============================================= -->
+  <header>
+    <nav>
+      <!-- Logo / Name on the left -->
+      <div class="nav-logo">KRISH YADAV</div>
+
+      <!-- Navigation links on the right -->
+      <!-- 
+        <ul> = unordered list, <li> = list item, <a> = anchor (link)
+        Using a list for nav links is correct semantic HTML —
+        navigation IS a list of links!
+      -->
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- =============================================
+       MAIN CONTENT
+       There should be exactly ONE <main> per page.
+       It wraps all the primary content.
+  ============================================= -->
+  <main>
+
+    <!-- ── HERO SECTION ──────────────────────────
+         This is the big intro screen the user sees first.
+         id="hero" lets the CSS target it specifically.
+    ─────────────────────────────────────────── -->
+    <section id="hero">
+      <div class="hero-content">
+        <!-- 
+          RULE FROM TRAINING KIT: Only ONE <h1> per page.
+          It's the most important heading — the page's "zero point".
+          Search engines and screen readers treat it as the main topic.
+        -->
+        <h1>Hi, I'm <span class="highlight">Krish yadav</span></h1>
+
+        <!-- 
+          <h2> is a major section heading — one level below <h1>.
+          Never skip levels (don't jump from h1 to h4).
+        -->
+        <h2>Frontend Developer & Designer</h2>
+
+        <p>I build clean, accessible, and beautiful websites
+          using HTML, CSS, and modern web standards.</p>
+
+        <!-- <a> tags styled as buttons are common in portfolios -->
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+
+      <!-- 
+        Decorative avatar / profile image area.
+        width and height attributes are set on the img tag —
+        this prevents Cumulative Layout Shift (CLS) as the
+        training kit explained under "Assets as Data Objects".
+      -->
+      <div class="hero-image">
+        <div class="avatar-placeholder" aria-hidden="true">
+          <!-- 
+            aria-hidden="true" hides this from screen readers
+            since it's decorative, not informational.
+          -->
+          <span>YN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT SECTION ─────────────────────────
+         <section> groups related content.
+         Each section should have a heading inside it.
+    ─────────────────────────────────────────── -->
+    <section id="about">
+      <div class="section-container">
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-grid">
+          <!-- 
+            <article> is for self-contained content
+            that makes sense on its own (like a bio).
+          -->
+          <article class="about-text">
+            <p>
+              I'm a frontend developer from India, currently training at
+              <strong>DecodeLabs</strong> (Batch 2026). I'm passionate about
+              building websites that look great and work for everyone.
+            </p>
+            <p>
+              I believe in writing clean, semantic HTML and keeping
+              styles organized in external CSS files. Good structure
+              before good-looking code — that's my approach.
+            </p>
+          </article>
+
+          <!-- Quick facts sidebar -->
+          <!-- 
+            <aside> is for content that's related but secondary
+            to the main content — like a sidebar or quick facts box.
+          -->
+          <aside class="about-facts">
+            <h3>Quick Facts</h3>
+            <!-- 
+              <dl> = definition list, <dt> = term, <dd> = description
+              Perfect semantic choice for key-value pairs like this!
+            -->
+            <dl>
+              <dt>Location</dt>
+              <dd>India</dd>
+
+              <dt>Training</dt>
+              <dd>DecodeLabs, Batch 2026</dd>
+
+              <dt>Focus</dt>
+              <dd>HTML, CSS, Frontend</dd>
+
+              <dt>Status</dt>
+              <dd>Open to opportunities</dd>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS SECTION ────────────────────────
+         Showcases technical skills with visual cards.
+    ─────────────────────────────────────────── -->
+    <section id="skills">
+      <div class="section-container">
+        <h2 class="section-title">Skills</h2>
+
+        <!-- 
+          This is a grid of skill cards.
+          The layout is handled entirely in CSS using CSS Grid.
+          HTML just provides the structure and meaning.
+        -->
+        <div class="skills-grid">
+
+          <!-- Each skill-card is a reusable component (DRY principle!) -->
+          <!-- We use the same class "skill-card" on all of them -->
+          <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML5</h3>
+            <p>Semantic markup, accessibility, document structure</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS3</h3>
+            <p>Flexbox, Grid, animations, responsive design</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">📐</div>
+            <h3>Responsive Design</h3>
+            <p>Mobile-first layouts, media queries, fluid grids</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">♿</div>
+            <h3>Accessibility</h3>
+            <p>Semantic tags, alt text, contrast ratios, ARIA</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>Performance</h3>
+            <p>Optimized assets, clean code, fast load times</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">🛠️</div>
+            <h3>Dev Tools</h3>
+            <p>Browser DevTools, W3C Validator, Lighthouse</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS SECTION ───────────────────────
+         Showcases work done. Each project is an <article>
+         because each one is a self-contained piece of work.
+    ─────────────────────────────────────────── -->
+    <section id="projects">
+      <div class="section-container">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="projects-grid">
+
+          <!-- PROJECT CARD — reusable structure -->
+          <article class="project-card">
+            <!-- 
+              img tag: always include width, height (prevents layout shift)
+              and alt text (describes image to screen readers).
+              alt="" (empty) is correct for decorative images with no info.
+            -->
+            <div class="project-thumbnail" aria-hidden="true">
+              <span class="project-emoji">🎨</span>
+            </div>
+            <div class="project-info">
+              <h3>Static Portfolio Page</h3>
+              <!-- <p> tags are for paragraphs of text -->
+              <p>A clean, semantic personal portfolio built with
+                pure HTML and CSS. Responsive and accessible.</p>
+              <!-- 
+                The "tag" spans are just visual labels.
+                They use the class "tag" — same class, same style.
+                That's the DRY principle in action!
+              -->
+              <div class="project-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-thumbnail" aria-hidden="true">
+              <span class="project-emoji">📰</span>
+            </div>
+            <div class="project-info">
+              <h3>Blog Layout</h3>
+              <p>A multi-column article layout using CSS Grid,
+                with proper heading hierarchy and semantic structure.</p>
+              <div class="project-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS Grid</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-thumbnail" aria-hidden="true">
+              <span class="project-emoji">🛍️</span>
+            </div>
+            <div class="project-info">
+              <h3>Product Landing Page</h3>
+              <p>A responsive product page with hero section,
+                feature cards, and a contact form — all semantic HTML.</p>
+              <div class="project-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">Flexbox</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =============================================
+       FOOTER
+       <footer> marks the bottom of the page.
+       Contains contact info, copyright, links.
+       id="contact" so the "Contact Me" button above scrolls here.
+  ============================================= -->
+  <footer id="contact">
+    <div class="footer-container">
+
+      <h2>Get In Touch</h2>
+      <p>I'm currently looking for new opportunities. Feel free to reach out!</p>
+
+      <!-- Contact details using a semantic <address> tag -->
+      <!-- 
+        <address> is the correct semantic tag for contact information.
+        Most beginners miss this — using it shows you know your semantics!
+      -->
+      <address>
+        <a href="mailto:krishyadav1423@email.com">your@email.com</a>
+      </address>
+
+      <!-- Social links -->
+      <nav class="footer-nav" aria-label="Social media links">
+        <!-- 
+          aria-label on the second <nav> is important!
+          There's already a <nav> in the header.
+          The label tells screen readers these are different navs.
+        -->
+        <a href="#" class="social-link">GitHub</a>
+        <a href="#" class="social-link">LinkedIn</a>
+        <a href="#" class="social-link">Twitter</a>
+      </nav>
+
+      <!-- 
+        <small> is the semantic tag for fine print / copyright text.
+        Don't just use a <p> with small font-size — use <small>!
+      -->
+      <small>© 2026 Krish yadav. Built with HTML & CSS.</small>
+
+    </div>
+  </footer>
+
+</body>
+</html>
